@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Result</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <!-- ✅ ADD THIS HERE -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+
+
+<body>
+    <span>
+            <div class="result-wrapper">
+
+    <div class="result-container">
+
+        <h1>🎯 Resume Analysis Dashboard</h1>
+
+        <!-- Prediction -->
+        <div class="card highlight-card">
+            <h2>Predicted Role</h2>
+            <p class="prediction">{{ prediction }}</p>
+        </div>
+
+        <span>
+
+<div class="card">
+            <h2>Recommended Jobs</h2>
+            <ul class="job-list">
+                {% for job in jobs %}
+                    <li>{{ job }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+
+        <div class="card graph-card">
+    <h2>📊 Job Distribution</h2>
+
+    <div class="graph-container">
+        <!-- ✅ IMPORTANT -->
+        <canvas id="barChart"></canvas>
+    </div>
+
+    <p class="graph-caption">
+        This graph shows real-time job role predictions.
+    </p>
+</div>
+
+        </span>
+        <!-- Jobs -->
+    
+        <!-- ✅ FINAL GRAPH SECTION -->
+        <!-- Graph -->
+
+
+
+    </span>
+
+
+
+        <!-- Back Button -->
+        <a href="/" class="back-btn">⬅ Back to Home</a>
+
+    </div>
+
+</div>
+<script>
+    const ctx = document.getElementById('barChart').getContext('2d');
+
+    const barChart = new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: {{ jobs | tojson }},
+            datasets: [{
+                label: 'Job Match %',
+                data: {{ scores | tojson }},
+                backgroundColor: [
+                    '#22c1c3',
+                    '#6a5acd',
+                    '#ff6ec7'
+                ],
+                borderRadius: 10
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: { display: false }
+            },
+            scales: {
+                x: {
+                    ticks: { color: '#ccc' }
+                },
+                y: {
+                    beginAtZero: true,
+                    ticks: { color: '#ccc' }
+                }
+            }
+        }
+    });
+</script>
+
+
+</body>
+</html>
+

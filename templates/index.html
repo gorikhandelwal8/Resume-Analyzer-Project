@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Resume Analyzer</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="noise-overlay"></div>
+    <div class="bg-shape shape-1"></div>
+    <div class="bg-shape shape-2"></div>
+    <div class="bg-shape shape-3"></div>
+
+    <main class="app-shell">
+        <section class="left-panel">
+            <span class="badge">AI Career Assistant</span>
+           <h1>Transform Your Resume Into a Career Roadmap 🚀</h1>
+            <p class="lead">
+                Get role-aligned suggestions, skill gap insights, and smart job recommendations tailored to your profile.
+            </p>
+
+            <div class="feature-grid">
+                <article class="feature-card">
+                    <h3>Role Match Score</h3>
+                    <p>Understand how closely your resume aligns with relevant job categories.</p>
+                </article>
+                <article class="feature-card">
+                    <h3>Skill Intelligence</h3>
+                    <p>Identify strengths and missing skills to improve your profile quickly.</p>
+                </article>
+                <article class="feature-card">
+                    <h3>Instant Insights</h3>
+                    <p>Get concise recommendations within seconds after upload.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="right-panel">
+            <div class="panel-head">
+                <h2>Upload Resume</h2>
+                <p>Secure analysis with elegant AI-first experience.</p>
+            </div>
+
+            <form action="/predict" method="post" enctype="multipart/form-data" class="resume-form">
+                <div class="input-group">
+                    <label for="name">Full Name</label>
+                    <input id="name" type="text" name="name" placeholder="Enter your full name" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="resume">Resume File</label>
+                    <div class="file-upload-wrap">
+                        <input id="resume" type="file" name="resume" required>
+                    </div>
+                </div>
+
+                <button type="submit">🚀 Analyze Resume</button>
+            </form>
+
+            
+        </section>
+    </main>
+</body>
+</html>
